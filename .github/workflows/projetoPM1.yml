@@ -1,0 +1,116 @@
+#Criando uma lista numérica que organiza os números na ordem crescente
+#lista = [3, 1, -1, 0, 4, 10]
+import random
+
+lista = [random.randint(-10,10)for i in range (101)]
+
+def encontra_pos_maior(array):
+#essa função recebe uma lista e retorna a posição do maior elemento da lista
+
+  maior_pos_maior = 0
+  maior = array[0]
+  for i in range(len(array)):
+    if lista[i]>maior:
+      maior = lista[i]
+      maior_pos_maior = i
+  return maior_pos_maior
+
+def ordenacao_selecao(array):
+  lista_ord = []
+  while len(array)>0:
+    elemento = array.pop(encontra_pos_maior(lista))
+    lista_ord.append(elemento)
+  return lista_ord
+
+print(lista)
+print(ordenacao_selecao(lista))
+#resultado:
+#2, -9, -2, -6, -1, 0, -4, 7, 1, 8, -6, 5, -4, 10, 6, 0, 4, -1, 5, -9, -8, 2, -3, -9, 9, 1, -10, 3, -7, -5, -9, -1, 10, -10, -5, -3, -3, -7, 10, -5, -5, -4, -7, -5, 3, 2, -5, 0, 1, 2, 9, -4, -7, -3, 3, 0, -2, 6, 8, 2, 2, -6, -8, 6, -9, 1, -5, -9, -7, 9, 1, 7, 10, 3, 5, 7, -10, -2, -8, -4, 10, 8, -4, -5, -1, -8, 2, 10, -1, -3, -6, -5, 10, -3, 5, 4, -7, 2, 9, -2, 7]
+[10, 10, 10, 10, 10, 10, 10, 9, 9, 9, 9, 8, 8, 8, 7, 7, 7, 7, 6, 6, 6, 5, 5, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5, -5, -5, -5, -5, -6, -6, -6, -6, -7, -7, -7, -7, -7, -7, -8, -8, -8, -8, -9, -9, -9, -9, -9, -9, -10, -10, -10]
+
+______________________________________________________________________________________________
+
+#função fatorial
+import time
+def fatorial(num):
+ if num == 0 or num ==1:
+  return 1
+ else:
+  return num*fatorial(num-1)
+
+tempo_ini = time.time()
+print(fatorial(5))
+print(fatorial(300))
+tempo_fim= time.time()
+print(tempo_fim-tempo_ini)
+#resultado:
+#120
+306057512216440636035370461297268629388588804173576999416776741259476533176716867465515291422477573349939147888701726368864263907759003154226842927906974559841225476930271954604008012215776252176854255965356903506788725264321896264299365204576448830388909753943489625436053225980776521270822437639449120128678675368305712293681943649956460498166450227716500185176546469340112226034729724066333258583506870150169794168850353752137554910289126407157154830282284937952636580145235233156936482233436799254594095276820608062232812387383880817049600000000000000000000000000000000000000000000000000000000000000000000000000
+0.0003380775451660156
+
+_______________________________________________________________________________________________
+
+
+#Criando a mesma lista utilizando o método pivô
+lista = [2, 1, 0, -1, 4, 1, 10, 11, 2]
+
+def quick_sort(lista):
+
+  if len(lista)<2:
+    return lista
+  else:
+    meio = len(lista)//2
+    pivo = lista[meio]
+    menores = [i for i in lista if i<pivo]
+    maiores = [i for i in lista if i>pivo]
+    iguais  = [i for i in lista if i == pivo]
+    return quick_sort(menores)+[pivo]+quick_sort(maiores)
+
+print(quick_sort(lista))
+#resultado:
+#[-1, 0, 1, 2, 4, 10, 11]
+
+_______________________________________________________________________________________________
+
+#função dijkstra
+def ache_no_custo_mais_baixo(custos, processados):
+    custo_mais_baixo = float('inf')
+    no_custo_mais_baixo = None
+    for no in custos:
+        if custos[no] < custo_mais_baixo and no not in processados:
+            custo_mais_baixo = custos[no]
+            no_custo_mais_baixo = no
+    return no_custo_mais_baixo
+
+# Grafo de exemplo
+grafo = {}
+grafo['inicio'] = {'a': 6, 'b': 2}
+grafo['a'] = {'fim': 1}
+grafo['b'] = {'a': 3, 'fim': 5}
+grafo['fim'] = {}
+
+# Custos e pais iniciais
+infinito = float('inf')
+custos = {'a': 6, 'b': 2, 'fim': infinito}
+pais = {'a': 'inicio', 'b': 'inicio', 'fim': None}
+
+processados = []  # Lista de nós processados
+
+# Busca pelo nó com o custo mais baixo
+no = ache_no_custo_mais_baixo(custos, processados)
+while no is not None:
+    custo = custos[no]
+    vizinhos = grafo[no]
+    for n in vizinhos.keys():
+        novo_custo = custo + vizinhos[n]
+        if custos[n] > novo_custo:  # Corrigido: comparação com novo_custo
+            custos[n] = novo_custo
+            pais[n] = no
+    processados.append(no)
+    no = ache_no_custo_mais_baixo(custos, processados)
+
+print("Custos:", custos)
+print("Pais:", pais)
+#resultado:
+#Custos: {'a': 5, 'b': 2, 'fim': 6}
+Pais: {'a': 'b', 'b': 'inicio', 'fim': 'a'}
